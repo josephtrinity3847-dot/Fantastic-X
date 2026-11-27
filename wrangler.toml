@@ -1,0 +1,14 @@
+name = "fantasticx"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fantasticx-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Optional on paid/R2-enabled accounts (not required on Free Plan — uploads fall back to D1 media_assets automatically):
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "fantasticx-media"

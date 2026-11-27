@@ -1,4 +1,4 @@
-import { db } from './db.ts';
+import type { D1DatabaseLike } from './types.ts';
 
 function esc(value: string): string {
   return value
@@ -224,25 +224,24 @@ function renderMapOrServerMotif(catCode: string, accent: string, h: number): str
     </g>`;
 }
 
-export function renderProductSvg(skuInput: string, viewInput: string): string {
+export async function renderProductSvg(db: D1DatabaseLike, skuInput: string, viewInput: string): Promise<string> {
   const sku = skuInput.toUpperCase().replace(/[^A-Z0-9-]/g, '');
   const view = viewInput === 'detail' || viewInput === 'blueprint' ? viewInput : 'hero';
 
-  const row = db
+  const row = await db
     .prepare(
-      'SELECT sku, name, category_code, category_name, price_usd, frameworks_json, specs_json FROM (SELECT p.*, c.code as category_code FROM products p JOIN categories c ON p.category_id = c.id) WHERE sku = ?'
+      'SELECT p.sku, p.name, c.code as category_code, p.category_name, p.price_usd, p.frameworks_json, p.specs_json FROM products p JOIN categories c ON p.category_id = c.id WHERE p.sku = ?'
     )
-    .get(sku) as
-    | {
-        sku: string;
-        name: string;
-        category_code: string;
-        category_name: string;
-        price_usd: number;
-        frameworks_json: string;
-        specs_json: string;
-      }
-    | undefined;
+    .bind(sku)
+    .first<{
+      sku: string;
+      name: string;
+      category_code: string;
+      category_name: string;
+      price_usd: number;
+      frameworks_json: string;
+      specs_json: string;
+    }>();
 
   const title = row ? row.name : 'FANTASTIC X Resource';
   const catCode = row ? row.category_code : 'C';
