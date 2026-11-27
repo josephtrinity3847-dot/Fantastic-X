@@ -1,0 +1,6 @@
+{
+  "name": "FANTASTIC X — FiveM Digital Marketplace",
+  "description": "Premium FiveM scripts, custom vehicles, architectural MLOs, EUP clothing, HUD systems, and bespoke server development services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
